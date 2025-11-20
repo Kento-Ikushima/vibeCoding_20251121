@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .header .meta {
+            font-size: 0.95em;
+            opacity: 0.9;
+            margin-top: 15px;
+        }
+        
+        .header .stats {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 25px;
+            margin-top: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .step {
+            margin-bottom: 50px;
+            border-left: 4px solid #667eea;
+            padding-left: 30px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .step:hover {
+            border-left-color: #764ba2;
+            transform: translateX(5px);
+        }
+        
+        .step::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            background: #667eea;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #667eea;
+        }
+        
+        .step-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            gap: 15px;
+        }
+        
+        .step-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .step-info {
+            flex: 1;
+        }
+        
+        .step-info h3 {
+            font-size: 1.3em;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .step-meta {
+            font-size: 0.9em;
+            color: #666;
+        }
+        
+        .step-meta span {
+            margin-right: 15px;
+            display: inline-block;
+        }
+        
+        .step-meta .time {
+            color: #667eea;
+            font-weight: 600;
+        }
+        
+        .step-meta .position {
+            color: #764ba2;
+            font-weight: 600;
+        }
+        
+        .screenshot {
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            max-width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .screenshot:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 30px;
+            background: #f8f9fa;
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .step {
+                padding-left: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 {{ title }}</h1>
+            <div class="meta">
+                生成日時: {{ generated_at }}
+            </div>
+            <div class="stats">
+                総ステップ数: {{ total_steps }}
+            </div>
+        </div>
+        
+        <div class="content">
+            {% for step in steps %}
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-number">{{ step.number }}</div>
+                    <div class="step-info">
+                        <h3>ステップ {{ step.number }}</h3>
+                        <div class="step-meta">
+                            <span class="time">⏰ {{ step.timestamp }}</span>
+                            <span class="position">📍 クリック位置: {{ step.position }}</span>
+                        </div>
+                    </div>
+                </div>
+                <img src="data:image/png;base64,{{ step.image_data }}" 
+                     alt="Step {{ step.number }}" 
+                     class="screenshot">
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="footer">
+            Auto Operation Guide Generator で自動生成されました
+        </div>
+    </div>
+</body>
+</html>
